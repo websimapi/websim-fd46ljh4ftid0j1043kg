@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Army Battle Simulator II</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="game-container">
+    <div id="menu-phase">
+      <button id="fullscreen-btn-menu">⛶</button>
+      <div id="menu-content">
+        <h1 id="game-title">Army Battle Simulator II</h1>
+        <div id="menu-buttons">
+          <button id="start-game-btn" class="menu-btn">Start Game</button>
+          <button id="sandbox-btn" class="menu-btn">Sandbox Mode</button>
+          <button id="campaign-btn" class="menu-btn">Campaign</button>
+          <button id="how-to-play-btn" class="menu-btn">How to Play</button>
+        </div>
+        <div id="instructions" style="display: none;">
+          <h2>How to Play</h2>
+          <div id="instructions-content">
+            <p><strong>1. Build Your Army</strong></p>
+            <p>• Select a faction and purchase units with your gold</p>
+            <p>• Each unit has unique stats and special abilities</p>
+            
+            <p><strong>2. Place Your Units</strong></p>
+            <p>• Click on the left side of the battlefield to position your units</p>
+            <p>• The enemy will spawn on the right side</p>
+            
+            <p><strong>3. Watch the Battle</strong></p>
+            <p>• Units will automatically attack enemies in range</p>
+            <p>• Special abilities activate based on conditions</p>
+            <p>• Last faction standing wins!</p>
+          </div>
+          <button id="back-to-menu-btn" class="menu-btn">Back</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="campaign-phase" style="display: none;">
+      <div id="campaign-content">
+        <h2>Select Campaign</h2>
+        <div id="campaign-factions">
+          <button class="campaign-faction-btn" data-faction="prehistoric">Prehistoric</button>
+          <button class="campaign-faction-btn" data-faction="medieval">Medieval</button>
+          <button class="campaign-faction-btn" data-faction="dynasty">Dynasty</button>
+          <button class="campaign-faction-btn" data-faction="modern">Modern</button>
+          <button class="campaign-faction-btn" data-faction="pirate">Pirate</button>
+          <button class="campaign-faction-btn" data-faction="myth">Myth</button>
+        </div>
+        <button id="campaign-back-btn" class="menu-btn" style="margin-top: 20px;">Back to Menu</button>
+      </div>
+      
+      <div id="campaign-levels" style="display: none;">
+        <h2 id="campaign-faction-title">Campaign Levels</h2>
+        <div id="campaign-level-list"></div>
+        <button id="levels-back-btn" class="menu-btn" style="margin-top: 20px;">Back</button>
+      </div>
+    </div>
+
+    <div id="setup-phase" style="display: none;">
+      <div id="setup-header">
+        <div id="money-display">Gold: <span id="gold-amount">0</span></div>
+        <button id="fullscreen-btn-setup">⛶</button>
+      </div>
+
+      <div id="faction-selector">
+        <button class="faction-btn active" data-faction="prehistoric">Prehistoric</button>
+        <button class="faction-btn" data-faction="medieval">Medieval</button>
+        <button class="faction-btn" data-faction="dynasty">Dynasty</button>
+        <button class="faction-btn" data-faction="modern">Modern</button>
+        <button class="faction-btn" data-faction="pirate">Pirate</button>
+        <button class="faction-btn" data-faction="wildwest">Wild West</button>
+        <button class="faction-btn" data-faction="viking">Viking</button>
+        <button class="faction-btn" data-faction="farmland">FarmLand</button>
+        <button class="faction-btn" data-faction="myth">Myth</button>
+      </div>
+      
+      <div id="faction-display">
+        <button id="prev-faction-btn" class="faction-arrow-btn">‹</button>
+        <canvas id="faction-icon"></canvas>
+        <div id="faction-name">Prehistoric Faction</div>
+        <button id="next-faction-btn" class="faction-arrow-btn">›</button>
+      </div>
+      
+      <div id="unit-shop"></div>
+      
+      <div id="armies-container">
+        <div id="army-display">
+          <div class="army-label">Your Army:</div>
+          <div id="army-list"></div>
+        </div>
+        
+        <div id="enemy-army-display">
+          <div class="army-label enemy">Enemy Army:</div>
+          <div id="enemy-army-list"></div>
+        </div>
+      </div>
+
+      <button id="start-battle" disabled>Start Placement</button>
+    </div>
+
+    <div id="placement-phase" style="display: none;">
+      <div id="placement-instructions">
+        Click on the left side of the battlefield to place: <span id="current-unit-name"></span>
+        <div id="units-remaining"></div>
+        <button id="start-actual-battle" style="display: none; margin-top: 12px;">Start Battle!</button>
+      </div>
+      <canvas id="placement-canvas"></canvas>
+    </div>
+
+    <div id="battle-phase" style="display: none;">
+      <div id="battle-stats">
+        <div class="team-stat blue">Blue: <span id="blue-count">0</span></div>
+        <div class="team-stat red">Red: <span id="red-count">0</span></div>
+        <button id="fullscreen-btn">⛶</button>
+      </div>
+      <canvas id="battle-canvas"></canvas>
+      <div id="battle-result"></div>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
+

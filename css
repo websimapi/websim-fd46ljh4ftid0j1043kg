@@ -1,0 +1,23 @@
+// ... existing code ...
+.faction-btn.active[data-faction="farmland"]::before {
+  background: 
+    radial-gradient(circle at 50% 40%, #ff6b35 15%, transparent 15%),
+    radial-gradient(circle at 30% 60%, #32cd32 20%, transparent 20%),
+    radial-gradient(circle at 70% 60%, #32cd32 20%, transparent 20%),
+    linear-gradient(90deg, transparent 45%, #ffdd44 45%, #ffdd44 55%, transparent 55%),
+    linear-gradient(0deg, #d4a574 70%, #8b7355 70%);
+  filter: drop-shadow(0 0 8px rgba(255,215,0,0.5));
+}
+
+.faction-btn.active[data-faction="myth"]::before {
+  background: 
+    radial-gradient(circle at 50% 50%, #ba8fff 25%, transparent 25%),
+    conic-gradient(from 45deg, #ba8fff 0deg 90deg, transparent 90deg 180deg, #ba8fff 180deg 270deg, transparent 270deg),
+    linear-gradient(135deg, transparent 40%, #ffd700 40%, #ffd700 45%, transparent 45%),
+    linear-gradient(-135deg, transparent 40%, #ffd700 40%, #ffd700 45%, transparent 45%);
+  filter: drop-shadow(0 0 12px rgba(186, 143, 255, 0.7));
+}
+
+.faction-arrow-btn {
+// ... existing code ...
+
